@@ -1,0 +1,304 @@
+/* Общие настройки страницы */
+body.profession-page {
+    background-color: var(--bg-main);
+    color: var(--text-white);
+}
+
+/* Стиль для ВСЕХ фото, чтобы они заполняли блок */
+.card-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Заполняет блок, сохраняя пропорции */
+    border-radius: 12px; /* Скругляем углы */
+    display: block;
+}
+
+/* Общие утилиты */
+.text-center {
+    text-align: center !important;
+}
+.mx-auto {
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+.w-100 {
+    width: 100% !important;
+}
+.mb-0 {
+    margin-bottom: 0 !important;
+}
+
+/* --- 1. ПЕРВЫЙ ЭКРАН --- */
+.profession-hero {
+    max-width: 1100px;
+    margin: 40px auto 60px;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.eyebrow {
+    color: var(--caramel);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    display: block;
+}
+
+.smm-badge {
+    display: inline-block;
+    background-color: rgba(143, 188, 187, 0.1);
+    border: 2px solid var(--caramel);
+    border-radius: 20px;
+    padding: 30px 40px;
+    max-width: 600px;
+}
+
+.smm-badge h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    color: var(--caramel);
+    margin-bottom: 15px;
+    font-weight: normal;
+}
+
+.smm-badge p {
+    font-size: 18px;
+    color: var(--text-white);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.hero-image {
+    height: 350px;
+}
+
+/* --- 2. СОЦИАЛЬНЫЕ СЕТИ --- */
+.about-smm {
+    max-width: 1100px;
+    margin: 0 auto 60px;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.text-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.summary-box {
+    background-color: rgba(143, 188, 187, 0.1);
+    border: 2px solid var(--caramel);
+    border-radius: 20px;
+    padding: 30px 40px;
+    text-align: center;
+}
+
+.summary-box p {
+    font-size: 18px;
+    color: var(--text-white);
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.summary-box p:last-child {
+    margin-bottom: 0;
+}
+
+.about-smm-image {
+    height: 350px;
+}
+
+/* --- 3. КАРТОЧКИ --- */
+.smm-directions {
+    max-width: 1100px;
+    margin: 0 auto 60px;
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.h2-tight {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: normal;
+    color: var(--text-white);
+    margin-top: 5px;
+}
+
+.directions-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.direction-card {
+    height: 250px; /* Чуть увеличили высоту для картинок */
+    perspective: 1000px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.direction-card:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 8px;
+    padding: 0; /* Убрали отступы, чтобы картинка заполняла всё */
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+/* Фронт с картинкой */
+.card-front {
+    background-color: rgba(0, 0, 0, 0.2);
+    justify-content: center;
+}
+
+/* Задняя сторона с текстом */
+.card-back {
+    background-color: rgba(143, 188, 187, 0.15);
+    transform: rotateY(180deg);
+    justify-content: center;
+    padding: 20px; /* Вернули отступы для текста */
+}
+
+.card-back h3 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--text-white);
+    margin-bottom: 8px;
+}
+
+.card-back p {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-white);
+    margin: 0;
+}
+
+/* --- 4. МОЙ ИНТЕРЕС --- */
+.why-smm {
+    max-width: 1100px;
+    margin: 0 auto 60px;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.h2-badge {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    color: var(--caramel);
+    margin-bottom: 20px;
+    font-weight: normal;
+}
+
+.why-smm .summary-box p {
+    font-size: 18px;
+    color: var(--text-white);
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.why-smm-image {
+    height: 350px;
+}
+
+/* --- КОНТАКТЫ --- */
+.contacts {
+    background: rgba(0, 0, 0, 0.2);
+    text-align: center;
+    padding: 50px 20px 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.contacts h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: var(--text-white);
+    font-weight: normal;
+}
+
+.contact-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.contact-list a {
+    text-decoration: none;
+    color: var(--text-white);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px 35px;
+    border-radius: 10px;
+    transition: 0.3s;
+    font-size: 16px;
+}
+
+.contact-list a:hover {
+    background: var(--caramel);
+    color: var(--brown);
+}
+
+.copyright {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-top: 40px;
+}
+
+/* --- АДАПТАЦИЯ --- */
+@media (max-width: 768px) {
+    .profession-hero,
+    .about-smm,
+    .why-smm {
+        grid-template-columns: 1fr;
+    }
+    .hero-image, .about-smm-image, .why-smm-image {
+        height: 250px;
+    }
+    .directions-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .contact-list {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .smm-badge {
+        padding: 20px;
+    }
+    .smm-badge h2 {
+        font-size: 26px;
+    }
+}

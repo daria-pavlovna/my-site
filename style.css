@@ -1,0 +1,571 @@
+/* ОСНОВНЫЕ НАСТРОЙКИ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 25px;
+}
+
+:root {
+    --brown: #49372d;
+    --coffee: #72543f;
+    --caramel: #8fbcbb;
+    --light-beige: #f0e6d8;
+    --bg-main: #49372d; 
+    --text-white: #ffffff; 
+    --text-muted: rgba(255, 255, 255, 0.7); 
+}
+
+/* --- ФОН И ЗВЕЗДЫ (КАК НА 2 СТРАНИЦЕ) --- */
+body {
+    background-color: var(--bg-main);
+    color: var(--text-white);
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    position: relative;
+    
+    background-image: 
+        radial-gradient(circle, rgba(255, 255, 255, 0.9) 2px, transparent 2.5px),
+        radial-gradient(circle, rgba(143, 188, 187, 0.7) 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(143, 188, 187, 0.8) 1.5px, transparent 2px),
+        radial-gradient(circle, rgba(143, 188, 187, 0.6) 1.5px, transparent 2px),
+        radial-gradient(circle, rgba(143, 188, 187, 0.6) 2px, transparent 2.5px),
+        radial-gradient(circle at 10% 20%, transparent 200px, rgba(143, 188, 187, 0.12) 201px, transparent 202px),
+        radial-gradient(circle at 90% 70%, transparent 250px, rgba(143, 188, 187, 0.12) 251px, transparent 252px),
+        radial-gradient(circle at 30% 80%, transparent 180px, rgba(143, 188, 187, 0.08) 181px, transparent 182px),
+        radial-gradient(circle at 70% 10%, transparent 150px, rgba(255, 255, 255, 0.05) 151px, transparent 152px);
+    
+    background-size: 
+        350px 350px, 
+        250px 250px, 
+        450px 450px, 
+        200px 200px, 
+        300px 300px, 
+        600px 600px, 
+        700px 700px, 
+        500px 500px, 
+        550px 550px;
+    
+    background-attachment: scroll; 
+}
+
+body::before {
+    content: "✦ ✧ ✦";
+    position: absolute;
+    top: 15%;
+    left: 5%;
+    font-size: 30px;
+    color: rgba(255, 255, 255, 0.2);
+    letter-spacing: 50px;
+    pointer-events: none;
+    z-index: 0;
+    transform: rotate(-15deg);
+}
+
+body::after {
+    content: "✧ ✦ ✧";
+    position: absolute;
+    bottom: 20%;
+    right: 5%;
+    font-size: 35px;
+    color: rgba(143, 188, 187, 0.2);
+    letter-spacing: 60px;
+    pointer-events: none;
+    z-index: 0;
+    transform: rotate(15deg);
+}
+
+/* САЙТ */
+.site {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+.header, .hero, .section, main, footer {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ШАПКА */
+.header {
+    padding: 20px 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.logo {
+    color: var(--text-white);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-decoration: none;
+}
+
+/* МЕНЮ */
+.navigation {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0; 
+    padding: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+}
+
+.navigation::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    bottom: 5px;
+    left: 5px;
+    width: calc((100% - 10px) / 3);
+    background: var(--caramel);
+    border-radius: 6px;
+    transition: transform 0.4s ease;
+    transform: translateX(0); 
+}
+
+.navigation.active-achievements::before { transform: translateX(calc(100% + 2px)); }
+.navigation.active-professional::before { transform: translateX(calc(200% + 4px)); }
+
+.navigation a {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 10px 12px;
+    color: var(--text-white);
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.3s;
+    font-weight: 600; /* Жирность задана изначально, чтобы текст не прыгал */
+}
+
+/* Убрали font-weight из наведения, оставили только цвет */
+.navigation a:hover, .navigation a.active {
+    color: var(--brown);
+}
+
+/* ПЕРВЫЙ ЭКРАН */
+.hero {
+    padding: 55px 45px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 35px;
+}
+
+/* ЗВЕЗДЫ ВОКРУГ ТЕКСТА ГЛАВНОЙ */
+.hero-text {
+    position: relative;
+}
+.hero-text::before {
+    content: "✦ \A ✧";
+    white-space: pre; position: absolute; left: -100px; top: 50%;
+    transform: translateY(-50%); color: var(--caramel); font-size: 28px;
+    text-align: center; line-height: 2; opacity: 0.7; pointer-events: none;
+}
+.hero-text::after {
+    content: "✧"; position: absolute; right: -50px; top: 50%;
+    transform: translateY(-50%); color: rgba(255, 255, 255, 0.5);
+    font-size: 28px; line-height: 2; opacity: 0.7; pointer-events: none;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: 65px;
+    font-weight: normal;
+    line-height: 1.08;
+    margin-bottom: 17px;
+    color: var(--text-white);
+}
+
+.hero h1 span { color: var(--caramel); }
+.hero h2 { font-size: 18px; color: var(--caramel); margin-bottom: 15px; }
+
+.hero-text p {
+    color: var(--text-muted);
+    font-size: 16px;
+    max-width: 480px;
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+.main-button {
+    display: inline-block;
+    padding: 10px 20px;
+    background: var(--caramel);
+    color: var(--brown);
+    text-decoration: none;
+    font-size: 15px;
+    border-radius: 4px;
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+.main-button:hover {
+    background: var(--text-white);
+    color: var(--brown);
+}
+
+/* ФОТО */
+.photo-frame {
+    height: 500px;
+    width: 100%;
+    max-width: 400px;
+    margin: auto;
+    padding: 8px;
+    background: var(--light-beige);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+    display: block;
+}
+
+/* СЕКЦИИ */
+.section {
+    padding: 35px 45px;
+}
+
+.section-title {
+    margin-bottom: 22px;
+}
+
+.section-title h2 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: normal;
+    color: var(--text-white);
+}
+
+.title-line {
+    display: block;
+    width: 55px;
+    height: 2px;
+    background: var(--caramel);
+    margin-top: 9px;
+}
+
+.section-title p {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-top: 12px;
+}
+
+/* ОБО МНЕ */
+.about-text {
+    padding: 20px 24px;
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 3px solid var(--caramel);
+    position: relative;
+}
+
+/* ЗВЕЗДЫ ВОКРУГ "ОБО МНЕ" */
+.about-text::before {
+    content: "✦ ✧ ✦"; position: absolute; left: -80px; top: 20%;
+    color: rgba(255, 255, 255, 0.4); font-size: 30px; opacity: 0.5; pointer-events: none;
+}
+.about-text::after {
+    content: "✧ ✦ ✧"; position: absolute; right: -80px; bottom: 20%;
+    color: var(--caramel); font-size: 35px; opacity: 0.4; pointer-events: none;
+}
+
+.about-text p {
+    color: var(--text-white);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 14px;
+    opacity: 0.9;
+}
+
+.about-text p:last-child { margin-bottom: 0; }
+
+/* ОБРАЗОВАНИЕ И ОПЫТ */
+.info-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 18px;
+}
+
+.info-card {
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 7px;
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.card-heading i {
+    font-size: 23px;
+    color: var(--caramel);
+}
+
+.card-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: normal;
+    margin: 0;
+    color: var(--text-white);
+}
+
+.info-card h3 {
+    color: var(--text-white);
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.info-card p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 8px;
+}
+
+.education-description {
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.education-details {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 17px;
+}
+
+.education-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.education-details span {
+    color: var(--caramel);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.education-details strong {
+    color: var(--text-white);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* ОПЫТ РАБОТЫ */
+.work-item {
+    padding-bottom: 11px;
+    margin-bottom: 11px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.work-item:last-child {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* УЧЕБНЫЕ РАБОТЫ */
+.works-section {
+    background: rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+/* ЗВЕЗДЫ ВОКРУГ РАБОТ */
+.works-section::before {
+    content: "✦ \A ✧ \A ✦"; white-space: pre; position: absolute;
+    left: -60px; top: 40%; color: var(--caramel); font-size: 25px;
+    line-height: 2; opacity: 0.6; pointer-events: none;
+}
+.works-section::after {
+    content: "✧ \A ✦"; white-space: pre; position: absolute;
+    right: -60px; top: 60%; color: rgba(255, 255, 255, 0.5);
+    font-size: 30px; line-height: 2; opacity: 0.6; pointer-events: none;
+}
+
+.works-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    align-items: start;
+}
+
+.work-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    overflow: hidden;
+    height: fit-content;
+}
+
+.work-card summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.work-card summary::-webkit-details-marker { display: none; }
+
+.work-image {
+    height: 200px;
+    background: rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--caramel);
+    overflow: hidden;
+}
+
+.work-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.work-card-text { padding: 15px; }
+
+.work-card-text h3 {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: normal;
+    line-height: 1.4;
+    margin-bottom: 12px;
+    color: var(--text-white);
+}
+
+.open-label {
+    color: var(--caramel);
+    font-size: 13px;
+}
+
+.work-card[open] .open-label i {
+    display: inline-block;
+    transform: rotate(180deg);
+}
+
+.work-description {
+    padding: 0 15px 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.work-description h4 {
+    font-size: 15px;
+    color: var(--caramel);
+    margin: 13px 0 8px;
+}
+
+.work-description p {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 9px;
+}
+
+/* КОНТАКТЫ */
+.contacts-section {
+    background: var(--bg-main);
+    position: relative;
+}
+
+/* ЗВЕЗДЫ ВОКРУГ КОНТАКТОВ */
+.contacts-section::before {
+    content: "✦ ✧ ✦"; position: absolute; left: 10%; top: 20%;
+    color: rgba(255, 255, 255, 0.3); font-size: 30px; opacity: 0.5; pointer-events: none;
+}
+.contacts-section::after {
+    content: "✧ ✦ ✧"; position: absolute; right: 10%; bottom: 20%;
+    color: var(--caramel); font-size: 35px; opacity: 0.5; pointer-events: none;
+}
+
+.contacts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.contact-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 18px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    color: var(--text-white);
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.contact-link i {
+    color: var(--caramel);
+    font-size: 18px;
+}
+
+.contact-link:hover {
+    background: var(--caramel);
+    color: var(--brown);
+}
+.contact-link:hover i { color: var(--brown); }
+
+/* ПОДВАЛ */
+footer {
+    background: rgba(0, 0, 0, 0.2);
+    color: var(--text-white);
+    padding: 17px;
+    text-align: center;
+    font-size: 13px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* СКРЫВАЕМ БОКОВЫЕ ЗВЕЗДЫ НА ТЕЛЕФОНАХ */
+@media (max-width: 900px) {
+    .hero-text::before, .hero-text::after, 
+    .about-text::before, .about-text::after,
+    .works-section::before, .works-section::after, 
+    .contacts-section::before, .contacts-section::after { display: none; }
+}
+
+@media (max-width: 700px) {
+    .header { padding: 17px 20px; align-items: flex-start; flex-direction: column; gap: 14px; }
+    .navigation { width: 100%; gap: 0; grid-template-columns: 1fr; }
+    .navigation::before { display: none; }
+    .navigation a { font-size: 13px; padding: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .hero { padding: 35px 22px; grid-template-columns: 1fr; gap: 25px; }
+    .hero h1 { font-size: 53px; }
+    .photo-frame { height: 300px; max-width: 240px; }
+    .section { padding: 30px 22px; }
+    .info-grid { grid-template-columns: 1fr; }
+    .works-grid { grid-template-columns: 1fr; }
+    .work-image { height: 150px; }
+    .section-title h2 { font-size: 28px; }
+}
